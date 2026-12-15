@@ -1,6 +1,7 @@
 import { createThirdwebClient } from "thirdweb";
 import { ConnectButton, useActiveAccount, lightTheme } from "thirdweb/react";
 import { inAppWallet } from "thirdweb/wallets";
+import { Analytics } from "@vercel/analytics/react";
 
 const client = createThirdwebClient({
   clientId: "5338503cb44eaa9fd1a28acd6795ff3d", 
@@ -105,6 +106,7 @@ export default function App() {
           </div>
         )}
       </div>
+      <Analytics />
     </div>
   );
 }
