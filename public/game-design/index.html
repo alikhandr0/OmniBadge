@@ -1,90 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#131415">
-  <meta name="description" content="Practice for the Game Design II final with seven variants, guided answers and multiplayer rooms.">
-  <title>Game Design II · Final Practice</title>
-  <link rel="stylesheet" href="/game-design/styles.css">
-  <script type="module" src="/game-design/quiz.js"></script>
+  <meta name="description" content="Карточки по Game Design II. Английские термины, русские объяснения и повторение трудных тем.">
+  <title>Game Design II · Карточки</title>
+  <link rel="stylesheet" href="/game-design/cards.css">
+  <script type="module" src="/game-design/cards.js"></script>
 </head>
 <body>
-  <main class="shell">
+  <main class="study">
     <header class="toolbar">
-      <h1 class="sr-only">Game Design II Final Practice</h1>
-      <div class="toolbar-actions">
-        <button class="button button-outline" type="button" id="menu-button" aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu</button>
-        <button class="button button-outline" type="button" id="stats-button" aria-haspopup="dialog">Stats</button>
-      </div>
-      <div class="question-indicators" id="question-indicators"><span id="question-count"></span><span class="streak-label" id="streak-pill" aria-live="polite" title="Consecutive fully correct answers">0 streak</span></div>
+      <h1 lang="en">Game Design II</h1>
+      <button class="button" type="button" id="settings-button" aria-haspopup="dialog">Темы и режим</button>
     </header>
-    <div class="progress-track" id="progress-track" role="progressbar" aria-label="Answered questions" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="progress-fill"></span></div>
+    <div class="progress-label"><span id="deck-label"></span><span id="counter"></span></div>
+    <div class="progress" id="progress" role="progressbar" aria-label="Карточки в текущем проходе" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
 
-    <section class="quiz-card" id="quiz-card" aria-label="Practice question">
-      <form id="question-form">
-        <div class="question-body">
-          <p class="question-instruction" id="question-instruction"></p>
-          <h2 id="question-title" tabindex="-1"></h2>
-          <div id="response"></div>
-          <section class="feedback" id="feedback" aria-labelledby="feedback-title" hidden></section>
-        </div>
-        <div class="question-actions">
-          <button type="button" class="button button-back" id="back-button"><span aria-hidden="true">←</span> Back</button>
-          <button type="submit" class="button button-primary" id="check-button">Check answer <span aria-hidden="true">→</span></button>
-          <button type="button" class="button button-primary" id="next-button" hidden><span id="next-label">Next question</span><span aria-hidden="true">→</span></button>
-        </div>
-      </form>
-      <section class="results" id="results" aria-labelledby="results-title" hidden></section>
+    <section class="deck" id="deck" aria-label="Карточка">
+      <button class="card" id="card" type="button" aria-expanded="false" aria-describedby="topic" aria-controls="answer">
+        <span class="face">
+          <span class="topic" id="topic"></span>
+          <span class="prompt" id="prompt" lang="en"></span>
+          <span class="answer" id="answer" hidden></span>
+          <span class="tip" id="tip">Нажми, чтобы открыть ответ</span>
+        </span>
+        <span class="drag-hint" id="drag-hint" aria-hidden="true" hidden></span>
+      </button>
+      <div class="actions">
+        <button class="button button-mark later" id="later" type="button"><span aria-hidden="true">←</span> Повторить</button>
+        <button class="button button-mark know" id="know" type="button">Знаю <span aria-hidden="true">→</span></button>
+      </div>
     </section>
-    <section class="multiplayer" id="multiplayer" aria-label="Play with friends" hidden></section>
+
+    <section class="finish" id="finish" aria-labelledby="finish-title" hidden>
+      <h2 id="finish-title" tabindex="-1">Проход завершён</h2>
+      <p id="finish-note"></p>
+      <div class="finish-actions">
+        <button type="button" class="button button-primary" id="review">Повторить трудные</button>
+        <button type="button" class="button" id="restart">Пройти заново</button>
+      </div>
+    </section>
+    <div class="card-foot"><button class="text-button" type="button" id="undo" disabled>Вернуть карточку</button></div>
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
   </main>
 
-  <dialog id="menu-dialog" aria-labelledby="menu-title">
-    <div class="dialog-heading">
-      <h2 id="menu-title">Game Design II</h2>
-      <button type="button" class="button button-back" id="close-menu" autofocus>Close</button>
-    </div>
-    <section class="menu-section" aria-labelledby="mode-title">
-          <h2 id="mode-title">Practice mode</h2>
-          <div class="mode-list">
-            <button class="mode-button" id="full-mode" type="button" aria-pressed="true">Full variant</button>
-            <button class="mode-button" id="random-mode" type="button" aria-pressed="false">Random question</button>
-            <button class="mode-button" id="multiplayer-mode" type="button" aria-pressed="false">Play with friends</button>
-          </div>
-    </section>
-    <section class="menu-section" aria-labelledby="variant-title">
-          <h2 id="variant-title">Choose a variant</h2>
-          <div class="variant-list" id="variants"></div>
-          <p class="variant-note" id="variant-note"></p>
-    </section>
-    <div class="menu-footer"><a href="/">OmniBadge</a><button type="button" class="text-button" id="reset-button">Reset progress</button></div>
-  </dialog>
-
-  <dialog id="stats-dialog" aria-labelledby="stats-title">
-    <div class="dialog-heading">
-      <h2 id="stats-title">Stats</h2>
-      <button type="button" class="button button-back" id="close-stats" autofocus>Close</button>
-    </div>
-    <section class="menu-section" aria-labelledby="progress-title">
-      <div class="section-heading"><h2 id="progress-title">Answered</h2><span id="progress-count"></span></div>
-      <div class="section-heading"><h2 id="local-score-title">Choice question points</h2><span id="local-score"></span></div>
-      <div class="section-heading"><h2>Streak</h2><span id="stats-streak"></span></div>
-      <nav class="question-map" id="question-map" aria-label="Question navigator"></nav>
-      <p class="variant-note" id="storage-note">Saved in this browser</p>
-    </section>
-  </dialog>
-
-  <dialog id="reset-dialog" aria-labelledby="reset-title">
-    <form method="dialog">
-      <h2 id="reset-title">Reset this variant?</h2>
-      <p id="reset-description">Your answers and progress for this variant will be cleared.</p>
-      <div class="dialog-actions">
-        <button class="button button-back" value="cancel" autofocus>Cancel</button>
-        <button class="button button-primary" value="reset">Reset variant</button>
-      </div>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="modal-title"><h2 id="settings-title">Темы и режим</h2><button type="button" class="button" id="close-settings">Закрыть</button></div>
+    <form class="modal-options" id="settings-form">
+      <label>Набор карточек
+        <select id="mode">
+          <option value="all">Вся теория</option>
+          <option value="essentials">Экзаменационный минимум</option>
+          <option value="review">Повторить трудные</option>
+        </select>
+      </label>
+      <label>Тема <select id="topic-filter"><option value="">Все темы</option></select></label>
+      <label class="read-toggle"><input type="checkbox" id="read-mode"> Показывать ответ сразу</label>
+      <button type="submit" class="button button-primary">Открыть карточки</button>
     </form>
   </dialog>
-  <noscript><p class="shell">Enable JavaScript to use the practice quiz.</p></noscript>
+  <noscript><p class="study">Включи JavaScript, чтобы открыть карточки.</p></noscript>
 </body>
 </html>
