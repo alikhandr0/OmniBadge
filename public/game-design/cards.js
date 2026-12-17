@@ -5,11 +5,13 @@ const byId = id => document.getElementById(id);
 const index = new Map(cards.map(card => [card.id, card]));
 const topics = [...new Set(cards.map(card => card.topic))];
 const labels = { all: 'Вся теория', essentials: 'Экзаменационный минимум', review: 'Трудные карточки' };
-const cardButton = byId('card');
+const cardElement = byId('card');
 const settings = byId('settings');
 const title = byId('prompt');
 const answer = byId('answer');
-const tip = byId('tip');
+const meaning = byId('meaning');
+const example = byId('example');
+const exampleText = byId('example-text');
 const hint = byId('drag-hint');
 const topicFilter = byId('topic-filter');
 
@@ -25,17 +27,14 @@ const old = loadProgress();
 const marks = Object.fromEntries(Object.entries(old.marks ?? {}).filter(([id, mark]) => index.has(id) && (mark === 'know' || mark === 'later')));
 let mode = Object.hasOwn(labels, old.mode) ? old.mode : 'all';
 let topic = topics.includes(old.topic) ? old.topic : '';
-let readMode = old.readMode === true;
 let order = Array.isArray(old.order) ? old.order.filter(id => index.has(id)) : null;
 let position = Math.min(Number.isInteger(old.position) ? Math.max(0, old.position) : 0, order?.length ?? 0);
 let undo = old.undo && order?.[position - 1] === old.undo.id ? old.undo : null;
-let open = readMode;
 let pointer = null;
-let blockClick = false;
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ marks, mode, topic, readMode, order, position, undo }));
+    localStorage.setItem(storageKey, JSON.stringify({ marks, mode, topic, order, position, undo }));
   } catch {
     // The current pass stays available until the tab is closed.
   }
@@ -54,16 +53,8 @@ function startDeck({ includeKnown = false } = {}) {
   }).map(card => card.id);
   position = 0;
   undo = null;
-  open = readMode;
   save();
   render();
-}
-
-function renderAnswer() {
-  answer.hidden = !open;
-  tip.hidden = open;
-  cardButton.dataset.open = String(open);
-  cardButton.setAttribute('aria-expanded', String(open));
 }
 
 function render() {
@@ -80,9 +71,11 @@ function render() {
   if (card) {
     byId('topic').textContent = card.topic;
     title.textContent = card.prompt;
+    meaning.textContent = card.meaning;
     answer.textContent = card.answer;
-    renderAnswer();
-    byId('announcement').textContent = `${position + 1} из ${order.length}. ${card.prompt}`;
+    example.hidden = !card.example;
+    exampleText.textContent = card.example ?? '';
+    byId('announcement').textContent = `${position + 1} из ${order.length}. ${card.prompt}. ${card.meaning}`;
     return;
   }
   byId('finish-title').textContent = order.length ? 'Проход завершён' : mode === 'review' ? 'Трудных карточек пока нет' : 'Карточки просмотрены';
@@ -97,7 +90,6 @@ function mark(value) {
   undo = { id, previous: marks[id] ?? null };
   marks[id] = value;
   position += 1;
-  open = readMode;
   save();
   render();
   if (position === order.length) byId('finish-title').focus({ preventScroll: true });
@@ -109,7 +101,6 @@ function reverseMark() {
   else delete marks[undo.id];
   position -= 1;
   undo = null;
-  open = readMode;
   save();
   render();
 }
@@ -118,7 +109,6 @@ for (const name of topics) topicFilter.add(new Option(name, name));
 byId('settings-button').addEventListener('click', () => {
   byId('mode').value = mode;
   topicFilter.value = topic;
-  byId('read-mode').checked = readMode;
   settings.showModal();
 });
 byId('close-settings').addEventListener('click', () => settings.close());
@@ -129,11 +119,8 @@ byId('settings-form').addEventListener('submit', event => {
   const restart = nextMode !== mode || nextTopic !== topic;
   mode = nextMode;
   topic = nextTopic;
-  readMode = byId('read-mode').checked;
-  open = readMode;
   settings.close();
   if (restart) startDeck();
-  else { save(); render(); }
 });
 
 byId('know').addEventListener('click', () => mark('know'));
@@ -145,19 +132,12 @@ byId('restart').addEventListener('click', () => {
   startDeck({ includeKnown: true });
 });
 
-cardButton.addEventListener('click', event => {
-  if (blockClick && event.detail !== 0) { blockClick = false; return; }
-  open = !open;
-  renderAnswer();
-});
-
-cardButton.addEventListener('pointerdown', event => {
+cardElement.addEventListener('pointerdown', event => {
   if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
-  blockClick = false;
   pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, horizontal: false };
-  cardButton.setPointerCapture(event.pointerId);
+  cardElement.setPointerCapture(event.pointerId);
 });
-cardButton.addEventListener('pointermove', event => {
+cardElement.addEventListener('pointermove', event => {
   if (pointer?.id !== event.pointerId) return;
   const dx = event.clientX - pointer.x;
   const dy = event.clientY - pointer.y;
@@ -165,8 +145,8 @@ cardButton.addEventListener('pointermove', event => {
   if (!pointer.horizontal) return;
   pointer.dx = dx;
   const x = Math.max(-95, Math.min(dx, 95));
-  cardButton.classList.add('dragging');
-  cardButton.style.transform = `translateX(${x * .55}px) rotate(${x / 28}deg)`;
+  cardElement.classList.add('dragging');
+  cardElement.style.transform = `translateX(${x * .55}px) rotate(${x / 28}deg)`;
   hint.hidden = Math.abs(dx) < 25;
   hint.dataset.mark = dx > 0 ? 'know' : 'later';
   hint.textContent = dx > 0 ? 'Знаю' : 'Повторить';
@@ -176,17 +156,16 @@ function endPointer(event, commit) {
   if (pointer?.id !== event.pointerId) return;
   const { dx, horizontal } = pointer;
   pointer = null;
-  if (cardButton.hasPointerCapture(event.pointerId)) cardButton.releasePointerCapture(event.pointerId);
-  cardButton.classList.remove('dragging');
-  cardButton.style.transform = '';
+  if (cardElement.hasPointerCapture(event.pointerId)) cardElement.releasePointerCapture(event.pointerId);
+  cardElement.classList.remove('dragging');
+  cardElement.style.transform = '';
   hint.hidden = true;
-  blockClick = horizontal;
   if (commit && horizontal && Math.abs(dx) >= 62) mark(dx > 0 ? 'know' : 'later');
 }
 
-cardButton.addEventListener('pointerup', event => endPointer(event, true));
-cardButton.addEventListener('pointercancel', event => endPointer(event, false));
-cardButton.addEventListener('lostpointercapture', event => endPointer(event, false));
+cardElement.addEventListener('pointerup', event => endPointer(event, true));
+cardElement.addEventListener('pointercancel', event => endPointer(event, false));
+cardElement.addEventListener('lostpointercapture', event => endPointer(event, false));
 document.addEventListener('keydown', event => {
   if (settings.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat || position >= order.length) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

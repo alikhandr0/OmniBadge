@@ -19,15 +19,17 @@
     <div class="progress" id="progress" role="progressbar" aria-label="Карточки в текущем проходе" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
 
     <section class="deck" id="deck" aria-label="Карточка">
-      <button class="card" id="card" type="button" aria-expanded="false" aria-describedby="topic" aria-controls="answer">
-        <span class="face">
-          <span class="topic" id="topic"></span>
-          <span class="prompt" id="prompt" lang="en"></span>
-          <span class="answer" id="answer" hidden></span>
-          <span class="tip" id="tip">Нажми, чтобы открыть ответ</span>
-        </span>
+      <article class="card" id="card" aria-labelledby="prompt">
+        <p class="topic" id="topic"></p>
+        <h2 class="prompt" id="prompt" lang="en"></h2>
+        <p class="meaning" id="meaning"></p>
+        <p class="answer" id="answer"></p>
+        <div class="example" id="example" hidden>
+          <p class="example-title">Пример</p>
+          <p id="example-text"></p>
+        </div>
         <span class="drag-hint" id="drag-hint" aria-hidden="true" hidden></span>
-      </button>
+      </article>
       <div class="actions">
         <button class="button button-mark later" id="later" type="button"><span aria-hidden="true">←</span> Повторить</button>
         <button class="button button-mark know" id="know" type="button">Знаю <span aria-hidden="true">→</span></button>
@@ -57,7 +59,6 @@
         </select>
       </label>
       <label>Тема <select id="topic-filter"><option value="">Все темы</option></select></label>
-      <label class="read-toggle"><input type="checkbox" id="read-mode"> Показывать ответ сразу</label>
       <button type="submit" class="button button-primary">Открыть карточки</button>
     </form>
   </dialog>
