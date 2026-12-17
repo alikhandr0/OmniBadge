@@ -123,6 +123,25 @@ dialog p { margin-top: 8px; color: var(--muted); }
 .publish-score input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 10px; font-size: 1rem; }
 .publish-score input::placeholder { color: var(--muted); }
 
+.multiplayer { margin-top: 22px; }
+.room-heading { font-size: clamp(1.4rem, 4vw, 1.95rem); letter-spacing: -.03em; }
+.room-subtitle, .room-status { color: var(--muted); font-size: .9rem; line-height: 1.45; margin-block: 7px 13px; }
+.room-status { overflow-wrap: anywhere; }
+.room-status:empty { display: none; }
+.room-question { margin-bottom: 15px; font-size: clamp(1.2rem, 3.6vw, 1.62rem); line-height: 1.34; }
+.room-question:focus { outline: none; }
+.room-entry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+.room-entry-group { display: grid; gap: 7px; border: 1px solid var(--line); border-radius: 9px; padding: 12px; background: var(--surface); min-width: 0; }
+.room-entry-group h3 { font-size: .92rem; margin-bottom: 1px; }
+.room-panel input[type='text'], .room-panel select { width: 100%; min-height: 43px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 9px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
+.room-panel > input[type='text'] { max-width: 320px; }
+.room-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.standings { width: 100%; margin-top: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
+.standings th, .standings td { padding: 8px 5px; border-bottom: 1px solid var(--line); font-size: .84rem; }
+.standings th { font-weight: 650; color: var(--muted); }
+.standings td:first-child { overflow-wrap: anywhere; }
+.standings td:nth-child(4) { color: var(--accent-fill); font-weight: 700; }
+
 @media (max-width: 540px) {
   .shell { width: calc(100% - 28px); padding-block: 15px 25px; }
   .toolbar-actions { gap: 5px; }
@@ -135,6 +154,9 @@ dialog p { margin-top: 8px; color: var(--muted); }
   .option-mark { width: 14px; height: 14px; }
   .feedback { padding: 12px; }
   dialog { padding: 14px; }
+  .multiplayer { margin-top: 16px; }
+  .room-entry { grid-template-columns: 1fr; }
+  .standings td, .standings th { padding-inline: 3px; font-size: .76rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

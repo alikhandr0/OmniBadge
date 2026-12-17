@@ -1,6 +1,6 @@
-import { createHmac } from 'node:crypto';
 import { variants } from '../public/game-design/questions.js';
 import { questionType, summarizeQuestions } from '../public/game-design/scoring.js';
+import { clientKey, connection, json, playerName, redis, validJsonPost } from '../server/game-design-redis.js';
 
 const scoreLimit = 10;
 const recordLimit = 100;
@@ -37,24 +37,6 @@ const writeBoard = `
 const validMode = value => value === 'full' || value === 'part';
 const boardKeys = mode => [`gd2:leaderboard:v1:${mode}:rank`, `gd2:leaderboard:v1:${mode}:players`];
 
-function connection() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url, token } : null;
-}
-
-async function redis(store, command) {
-  const response = await fetch(store.url, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${store.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(command),
-    signal: AbortSignal.timeout(5000),
-  });
-  const { result, error } = await response.json();
-  if (!response.ok || error) throw new Error('Could not reach leaderboard storage.');
-  return result;
-}
-
 async function listings(store, keys) {
   const rows = await redis(store, ['EVAL', readBoard, keys.length, ...keys, scoreLimit]);
   return rows.map(row => JSON.parse(row));
@@ -62,9 +44,8 @@ async function listings(store, keys) {
 
 function validatedRun(body) {
   const { name, variant, mode, selections } = body ?? {};
-  if (typeof name !== 'string' || name.length > 50 || !Number.isInteger(variant) || !variants[variant] || !validMode(mode) || !Array.isArray(selections)) return null;
-  const nickname = name.normalize('NFKC').trim().replace(/\s+/gu, ' ');
-  if (!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} _-]{1,23}$/u.test(nickname)) return null;
+  const nickname = playerName(name);
+  if (!nickname || !Number.isInteger(variant) || !variants[variant] || !validMode(mode) || !Array.isArray(selections)) return null;
   const questions = variants[variant].filter(question => mode === 'part' ? questionType(question) === 'multiple' : Boolean(question.options));
   if (selections.length !== questions.length) return null;
   const validSelections = selections.every((selected, index) => {
@@ -83,10 +64,6 @@ function validatedRun(body) {
   };
 }
 
-function json(body, status = 200, headers = {}) {
-  return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
-}
-
 async function handler(request) {
   if (request.method !== 'GET' && request.method !== 'POST') {
     return json({ error: 'Method not allowed.' }, 405, { Allow: 'GET, POST' });
@@ -102,16 +79,11 @@ async function handler(request) {
       return json({ entries: await listings(store, boardKeys(mode)) });
     }
 
-    const origin = request.headers.get('origin');
-    const length = Number(request.headers.get('content-length') ?? 0);
-    if ((origin && origin !== new URL(request.url).origin) || length > 12000 || !request.headers.get('content-type')?.startsWith('application/json')) {
-      return json({ error: 'Invalid request.' }, 400);
-    }
+    if (!validJsonPost(request)) return json({ error: 'Invalid request.' }, 400);
     const run = validatedRun(await request.json().catch(() => null));
     if (!run) return json({ error: 'Use a nickname of 2–24 letters, digits, spaces, hyphens or underscores and finish the test.' }, 400);
 
-    const address = request.headers.get('x-vercel-forwarded-for') ?? 'unknown';
-    const rateKey = `gd2:leaderboard:v1:rate:${createHmac('sha256', store.token).update(String(address)).digest('hex')}`;
+    const rateKey = clientKey(request, store, 'gd2:leaderboard:v1:rate');
     const keys = boardKeys(run.mode);
     const outcome = await redis(store, ['EVAL', writeBoard, 3, ...keys, rateKey, run.member, run.rank, JSON.stringify(run.entry), recordLimit, writeLimit]);
     if (outcome === -1) return json({ error: 'Too many score submissions. Try again in a few minutes.' }, 429);

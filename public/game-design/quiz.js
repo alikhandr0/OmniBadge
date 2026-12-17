@@ -1,6 +1,7 @@
 import { variants } from './questions.js';
 import { gradeChoice, questionType, summarizeQuestions } from './scoring.js';
 import { createLeaderboard } from './leaderboard.js';
+import { createMultiplayer } from './multiplayer.js';
 
 (() => {
   'use strict';
@@ -8,7 +9,6 @@ import { createLeaderboard } from './leaderboard.js';
   const storageKey = 'omnibadge.gd2.practice.v1';
   const alphabet = 'ABCDEF';
   const fullBank = variants.map((variant, variantIndex) => variant.map((question, index) => ({ question, index, variantIndex })));
-  const partBank = fullBank.map(variant => variant.filter(entry => questionType(entry.question) === 'multiple'));
   const randomBank = fullBank.flat();
   const byId = id => document.getElementById(id);
   const form = byId('question-form');
@@ -50,24 +50,26 @@ import { createLeaderboard } from './leaderboard.js';
     const random = saved?.random;
     const hasRandom = randomBank[random?.entry] && random?.attempt?.answers;
     return {
+      ...saved,
       active: variants[saved?.active] ? saved.active : 0,
-      mode: saved?.mode === 'part' || (saved?.mode === 'random' && hasRandom) ? saved.mode : 'full',
+      mode: saved?.mode === 'random' && hasRandom ? 'random' : 'full',
       attempts: variants.map((_, index) => saved?.attempts?.[index] ?? emptyAttempt()),
-      partAttempts: variants.map((_, index) => saved?.partAttempts?.[index] ?? emptyAttempt()),
       random: hasRandom ? random : { entry: null, seen: [], attempt: emptyAttempt(), streak: 0 },
     };
   }
 
   const state = load();
+  let roomOpen = false;
+  const multiplayer = createMultiplayer(byId('multiplayer'), showPractice, variants);
 
   function attempt() {
     if (state.mode === 'random') return state.random.attempt;
-    return (state.mode === 'part' ? state.partAttempts : state.attempts)[state.active];
+    return state.attempts[state.active];
   }
 
   function entries() {
     if (state.mode === 'random') return [randomBank[state.random.entry]];
-    return (state.mode === 'part' ? partBank : fullBank)[state.active];
+    return fullBank[state.active];
   }
 
   function questions() {
@@ -96,12 +98,32 @@ import { createLeaderboard } from './leaderboard.js';
     render({ focus: true });
   }
 
-  function changeMode(mode) {
+  function showPractice() {
     if (menuDialog.open) menuDialog.close();
-    if (state.mode === mode) return;
-    state.mode = mode;
-    save();
+    roomOpen = false;
+    multiplayer.close();
+    byId('quiz-card').hidden = false;
+    byId('stats-button').hidden = false;
+    byId('question-indicators').hidden = false;
+    byId('progress-track').hidden = false;
     render({ focus: true });
+  }
+
+  function fullMode() {
+    state.mode = 'full';
+    save();
+    showPractice();
+  }
+
+  function openRoom() {
+    if (menuDialog.open) menuDialog.close();
+    roomOpen = true;
+    byId('quiz-card').hidden = true;
+    byId('stats-button').hidden = true;
+    byId('question-indicators').hidden = true;
+    byId('progress-track').hidden = true;
+    renderMenu();
+    multiplayer.open();
   }
 
   function nextRandom() {
@@ -117,26 +139,24 @@ import { createLeaderboard } from './leaderboard.js';
     random.attempt = emptyAttempt();
     state.mode = 'random';
     save();
-    render({ focus: true });
+    showPractice();
   }
 
   function renderMenu() {
     const isRandom = state.mode === 'random';
-    byId('full-mode').setAttribute('aria-pressed', String(state.mode === 'full'));
-    byId('part-mode').setAttribute('aria-pressed', String(state.mode === 'part'));
-    byId('random-mode').setAttribute('aria-pressed', String(isRandom));
+    byId('full-mode').setAttribute('aria-pressed', String(!roomOpen && !isRandom));
+    byId('random-mode').setAttribute('aria-pressed', String(!roomOpen && isRandom));
+    byId('multiplayer-mode').setAttribute('aria-pressed', String(roomOpen));
+    byId('reset-button').hidden = roomOpen || isRandom;
     const variantList = byId('variants');
     variantList.replaceChildren(...variants.map((_, index) => {
       const choice = button(String(index), 'variant-button', () => {
         if (menuDialog.open) menuDialog.close();
-        if (state.active === index && !isRandom) return;
         state.active = index;
-        if (isRandom) state.mode = 'full';
-        save();
-        render({ focus: true });
+        fullMode();
       });
       choice.setAttribute('aria-label', `Variant ${index}${index === 0 ? ', original' : ''}`);
-      choice.setAttribute('aria-pressed', String(index === state.active && !isRandom));
+      choice.setAttribute('aria-pressed', String(index === state.active && !isRandom && !roomOpen));
       return choice;
     }));
     const source = state.active === 0 ? 'Original practice PDF' : state.active >= 5 ? 'Based on photographed exam papers' : 'Additional practice';
@@ -292,8 +312,7 @@ import { createLeaderboard } from './leaderboard.js';
     const writtenReviewed = attemptAnswers.filter(answer => answer.review).length;
     const statsSummary = summarizeQuestions(questionSet, questionSet.map((_, index) => answers[index]?.selection));
     const firstWrong = questionSet.findIndex((_, index) => answers[index]?.correct === false);
-    const isPart = state.mode === 'part';
-    const heading = element('h2', isPart ? `Variant ${state.active} · Part B complete` : `Variant ${state.active} complete`);
+    const heading = element('h2', `Variant ${state.active} complete`);
     heading.id = 'results-title';
     heading.tabIndex = -1;
     const stats = element('div', '', 'results-grid');
@@ -310,7 +329,7 @@ import { createLeaderboard } from './leaderboard.js';
     }
     const actions = element('div', '', 'result-actions');
     actions.append(button(firstWrong >= 0 ? 'Review first missed question' : 'Review answers', 'button button-primary', () => goTo(Math.max(0, firstWrong))));
-    actions.append(button(isPart ? 'Retry Part B' : 'Retry this variant', 'button button-back', showReset));
+    actions.append(button('Retry this variant', 'button button-back', showReset));
     const note = 'Part B awards partial credit. The streak counts fully correct choices; written responses are self-reviewed.';
     const selections = questionSet.flatMap((question, index) => question.options ? [answers[index]?.selection] : []);
     results.replaceChildren(heading, element('p', note), stats, actions, createLeaderboard({ variant: state.active, mode: state.mode, selections }));
@@ -379,8 +398,8 @@ import { createLeaderboard } from './leaderboard.js';
   byId('close-menu').addEventListener('click', () => menuDialog.close());
   byId('stats-button').addEventListener('click', () => statsDialog.showModal());
   byId('close-stats').addEventListener('click', () => statsDialog.close());
-  byId('full-mode').addEventListener('click', () => changeMode('full'));
-  byId('part-mode').addEventListener('click', () => changeMode('part'));
+  byId('full-mode').addEventListener('click', fullMode);
+  byId('multiplayer-mode').addEventListener('click', openRoom);
   byId('random-mode').addEventListener('click', nextRandom);
   nextButton.addEventListener('click', () => {
     if (state.mode === 'random') {
@@ -395,9 +414,6 @@ import { createLeaderboard } from './leaderboard.js';
   });
   function showReset() {
     if (menuDialog.open) menuDialog.close();
-    const part = state.mode === 'part';
-    byId('reset-title').textContent = part ? 'Reset Part B practice?' : 'Reset this variant?';
-    byId('reset-description').textContent = part ? 'Your Part B practice answers for this variant will be cleared.' : 'Your answers and progress for this variant will be cleared.';
     resetDialog.returnValue = '';
     resetDialog.showModal();
   }
@@ -406,10 +422,11 @@ import { createLeaderboard } from './leaderboard.js';
   resetDialog.addEventListener('close', () => {
     if (resetDialog.returnValue !== 'reset') return;
     resetDialog.returnValue = '';
-    (state.mode === 'part' ? state.partAttempts : state.attempts)[state.active] = emptyAttempt();
+    state.attempts[state.active] = emptyAttempt();
     save();
     render({ focus: true });
   });
 
-  render();
+  if (multiplayer.hasInvite) openRoom();
+  else render();
 })();
