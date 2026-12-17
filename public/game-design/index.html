@@ -3,76 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f4eb">
-  <meta name="description" content="Practice for the Game Design II final with five mock variants and guided feedback.">
+  <meta name="theme-color" content="#131415">
+  <meta name="description" content="Practice for the Game Design II final with seven mock variants, Part B drills and guided feedback.">
   <title>Game Design II · Final Practice</title>
   <link rel="stylesheet" href="/game-design/styles.css">
-  <script defer src="/game-design/questions.js"></script>
-  <script defer src="/game-design/quiz.js"></script>
+  <script type="module" src="/game-design/quiz.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/game-design" aria-label="Game Design II practice home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>Game Design <span class="brand-number">II</span></span>
-      </a>
-      <a class="home-link" href="/"><span aria-hidden="true">↖</span> OmniBadge</a>
-    </div>
-  </header>
-
   <main class="shell">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <h1 id="page-title">Final practice<span>.</span></h1>
-        <p>Five mock variants. One question at a time.</p>
+    <header class="toolbar">
+      <h1 class="sr-only">Game Design II Final Practice</h1>
+      <div class="toolbar-actions">
+        <button class="button button-outline" type="button" id="menu-button" aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu</button>
+        <button class="button button-outline" type="button" id="stats-button" aria-haspopup="dialog">Stats</button>
       </div>
-      <div class="hero-info" aria-label="15 questions per variant, suggested time 40–45 minutes">
-        <span><strong>15</strong> questions per variant</span>
-        <span><strong>40–45</strong> min suggested</span>
-      </div>
-    </section>
+      <div class="question-indicators"><span id="question-count"></span><span class="streak-label" id="streak-pill" aria-live="polite" title="Consecutive fully correct answers">0 streak</span></div>
+    </header>
+    <div class="progress-track" id="progress-track" role="progressbar" aria-label="Answered questions" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="progress-fill"></span></div>
 
-    <div class="workspace">
-      <aside class="sidebar" aria-label="Practice controls">
-        <section class="side-card variant-card" aria-labelledby="variant-title">
+    <section class="quiz-card" id="quiz-card" aria-label="Practice question">
+      <form id="question-form">
+        <div class="question-body">
+          <p class="question-instruction" id="question-instruction"></p>
+          <h2 id="question-title" tabindex="-1"></h2>
+          <div id="response"></div>
+          <section class="feedback" id="feedback" aria-labelledby="feedback-title" hidden></section>
+        </div>
+        <div class="question-actions">
+          <button type="button" class="button button-back" id="back-button"><span aria-hidden="true">←</span> Back</button>
+          <button type="submit" class="button button-primary" id="check-button">Check answer <span aria-hidden="true">→</span></button>
+          <button type="button" class="button button-primary" id="next-button" hidden><span id="next-label">Next question</span><span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <section class="results" id="results" aria-labelledby="results-title" hidden></section>
+    </section>
+  </main>
+
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="dialog-heading">
+      <h2 id="menu-title">Game Design II</h2>
+      <button type="button" class="button button-back" id="close-menu" autofocus>Close</button>
+    </div>
+    <section class="menu-section" aria-labelledby="mode-title">
+          <h2 id="mode-title">Practice mode</h2>
+          <div class="mode-list">
+            <button class="mode-button" id="full-mode" type="button" aria-pressed="true">Full variant</button>
+            <button class="mode-button" id="part-mode" type="button" aria-pressed="false">Part B only</button>
+            <button class="mode-button" id="random-mode" type="button" aria-pressed="false">Random question</button>
+          </div>
+    </section>
+    <section class="menu-section" aria-labelledby="variant-title">
           <h2 id="variant-title">Choose a variant</h2>
           <div class="variant-list" id="variants"></div>
           <p class="variant-note" id="variant-note"></p>
-        </section>
+    </section>
+    <div class="menu-footer"><a href="/">OmniBadge</a><button type="button" class="text-button" id="reset-button">Reset progress</button></div>
+  </dialog>
 
-        <section class="side-card progress-card" aria-labelledby="progress-title">
-          <div class="section-heading"><h2 id="progress-title">Your progress</h2><span id="progress-count"></span></div>
-          <div class="progress-track" id="progress-track" role="progressbar" aria-label="Answered questions" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="progress-fill"></span></div>
-          <nav class="question-map" id="question-map" aria-label="Question navigator"></nav>
-          <div class="progress-foot"><span>Saved on this device</span><button class="text-button" id="reset-button" type="button">Reset</button></div>
-        </section>
-      </aside>
-
-      <section class="quiz-card" id="quiz-card" aria-label="Practice question">
-        <form id="question-form">
-          <div class="question-meta"><span class="question-part" id="question-part"></span><span id="question-count"></span></div>
-          <div class="question-body">
-            <h2 id="question-title" tabindex="-1"></h2>
-            <p class="question-instruction" id="question-instruction"></p>
-            <div id="response"></div>
-            <section class="feedback" id="feedback" aria-labelledby="feedback-title" hidden></section>
-          </div>
-          <div class="question-actions">
-            <button type="button" class="button button-back" id="back-button"><span aria-hidden="true">←</span> Back</button>
-            <button type="submit" class="button button-primary" id="check-button">Check answer <span aria-hidden="true">→</span></button>
-            <button type="button" class="button button-primary" id="next-button" hidden><span id="next-label">Next question</span><span aria-hidden="true">→</span></button>
-          </div>
-        </form>
-        <section class="results" id="results" aria-labelledby="results-title" hidden></section>
-      </section>
+  <dialog id="stats-dialog" aria-labelledby="stats-title">
+    <div class="dialog-heading">
+      <h2 id="stats-title">Stats</h2>
+      <button type="button" class="button button-back" id="close-stats" autofocus>Close</button>
     </div>
-  </main>
+    <section class="menu-section" aria-labelledby="progress-title">
+      <div class="section-heading"><h2 id="progress-title">Answered</h2><span id="progress-count"></span></div>
+      <div class="section-heading"><h2 id="local-score-title">Choice question points</h2><span id="local-score"></span></div>
+      <div class="section-heading"><h2>Streak</h2><span id="stats-streak"></span></div>
+      <nav class="question-map" id="question-map" aria-label="Question navigator"></nav>
+      <p class="variant-note" id="storage-note">Saved in this browser</p>
+    </section>
+  </dialog>
 
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">
       <h2 id="reset-title">Reset this variant?</h2>
-      <p>Your answers and progress for this variant will be cleared.</p>
+      <p id="reset-description">Your answers and progress for this variant will be cleared.</p>
       <div class="dialog-actions">
         <button class="button button-back" value="cancel" autofocus>Cancel</button>
         <button class="button button-primary" value="reset">Reset variant</button>

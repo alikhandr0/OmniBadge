@@ -1,4 +1,4 @@
-window.GD2_VARIANTS = [
+export const variants = [
   [
     {
       "topic": "Product Hypothesis",
@@ -1136,6 +1136,927 @@ window.GD2_VARIANTS = [
         "Получено 8% для wishlists ÷ visits.",
         "Правка опирается на ошибочное ожидание игроков.",
         "Результат дан с периодом, request сформулирован конкретно."
+      ]
+    }
+  ],
+  [
+    {
+      "topic": "Playtime & Sessions",
+      "prompt": "During one day, 1,800 unique users generate 4,500 sessions and 67,500 minutes of play. Which pair is correct: daily playtime per active user; average session length?",
+      "options": [
+        "15 min; 37.5 min",
+        "2.5 min; 15 min",
+        "37.5 min; 2.5 min",
+        "37.5 min; 15 min",
+        "45 min; 15 min"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Daily Playtime = 67 500 ÷ 1 800 = 37,5 минуты. Average Session Length = 67 500 ÷ 4 500 = 15 минут. 2,5 — это число сессий на активного игрока."
+    },
+    {
+      "topic": "Retention",
+      "prompt": "A Day-0 cohort has 750 users. On Day 1, 240 members return; total DAU that day is 1,200. What is D1 retention?",
+      "options": [
+        "32%",
+        "20%",
+        "20.83%",
+        "62.5%",
+        "24%"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "D1 Retention = 240 ÷ 750 = 32%. В знаменателе размер исходной когорты, а 1 200 — общая активность дня."
+    },
+    {
+      "topic": "Payer Conversion",
+      "prompt": "A measured month has 9,000 active users, 450 unique payers and $10,800 in revenue. Which combination is correct: payer conversion; ARPU; ARPPU?",
+      "options": [
+        "5%; $24; $1.20",
+        "4%; $1.20; $24",
+        "5%; $1.25; $24",
+        "4%; $24; $1.20",
+        "5%; $1.20; $24"
+      ],
+      "correct": [
+        4
+      ],
+      "explanation": "Payer Conversion = 450 ÷ 9 000 = 5%. ARPU = $10 800 ÷ 9 000 = $1.20. ARPPU = $10 800 ÷ 450 = $24."
+    },
+    {
+      "topic": "Paid Acquisition",
+      "prompt": "A campaign spends $3,600, produces 1,800 attributed installs and earns $2,700 attributed revenue by D30. Which interpretation is justified?",
+      "options": [
+        "CPI is $1.50 and D30 ROAS is 75%.",
+        "CPI is $2 and D30 revenue covers 75% of acquisition spend.",
+        "CPI is $2 and D30 ROAS proves lifetime profitability.",
+        "CPI is $2.70 and D30 revenue covers 133.33% of spend.",
+        "CPI is $2 and D30 ROAS is 50%."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "CPI = $3 600 ÷ 1 800 = $2. D30 ROAS = $2 700 ÷ $3 600 = 75%. Долгосрочная окупаемость требует более длинного окна и других затрат."
+    },
+    {
+      "topic": "Advertising",
+      "prompt": "An ad placement earns $720 from 240,000 impressions. Which eCPM should the team report?",
+      "options": [
+        "$0.003 per 1,000 impressions",
+        "$0.30 per 1,000 impressions",
+        "$3 per 1,000 impressions",
+        "$30 per 1,000 impressions",
+        "$333.33 per 1,000 impressions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "eCPM = $720 ÷ 240 000 × 1 000 = $3 за тысячу показов."
+    },
+    {
+      "topic": "Subscriber Churn",
+      "prompt": "A month starts with 1,600 subscribers. During the month 144 cancel and 240 new subscribers join. What is subscriber churn?",
+      "options": [
+        "8.49%",
+        "6%",
+        "15%",
+        "9%",
+        "5.66%"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Subscriber Churn = 144 ÷ 1 600 = 9%. Используем базу на начало месяца. Новые подписчики влияют на итоговую базу."
+    },
+    {
+      "topic": "Premium Sales",
+      "prompt": "A report lists 2,000 paid copies, $36,000 gross sales and 120 refunded copies. Paid copies include later refunds. What are ASP and unit refund rate?",
+      "options": [
+        "$18 and 6%",
+        "$19.15 and 6.38%",
+        "$18 and 6.38%",
+        "$19.15 and 6%",
+        "$16.92 and 6%"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ASP = $36 000 ÷ 2 000 = $18. Refund Rate = 120 ÷ 2 000 = 6%. В обоих случаях исходные paid units включают будущие возвраты."
+    },
+    {
+      "topic": "Funding, Distribution & Monetization",
+      "prompt": "A university grant covers a prototype. The team sells lifetime access through itch.io for $14. Which classification is correct?",
+      "options": [
+        "The grant is distribution and itch.io is monetization.",
+        "The grant is monetization and permanent access is only a platform choice.",
+        "The grant is funding, itch.io is distribution, and one-time paid access is monetization.",
+        "Itch.io funds development and $14 identifies the release channel.",
+        "The grant determines pricing and lifetime access is a subscription."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Grant — источник Funding. itch.io — Distribution. За доступ платят один раз, это Premium Monetization. $14 — размер цены."
+    },
+    {
+      "topic": "Store Page Assets",
+      "prompt": "Select the INCORRECT statement about a store page for a concept-stage project.",
+      "options": [
+        "A labelled storyboard can illustrate the intended player action.",
+        "Accurate tags help set expectations.",
+        "A short animation may clarify an interaction hard to show in a still.",
+        "The project status should tell visitors whether a build exists.",
+        "A concept image can serve as gameplay proof whenever the final art is intended to look the same."
+      ],
+      "correct": [
+        4
+      ],
+      "explanation": "Вопрос просит INCORRECT. Concept art показывает намерение команды. Gameplay proof показывает реально работающую механику или интерфейс, поэтому совпадение art style этого требования не выполняет."
+    },
+    {
+      "topic": "Promotion Funnel",
+      "prompt": "A post records 10,000 views, 20 store visits and no measured downloads. What conclusion is best supported?",
+      "options": [
+        "The core loop is unappealing to everyone who watched.",
+        "Inspect the path from the post to the page and check attribution before explaining the zero downloads.",
+        "All 20 visitors attempted to install the build.",
+        "The store page is clearly effective because the post had a high view count.",
+        "The results prove that changing the posting frequency will fix downloads."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Переходы составляют 20 ÷ 10 000 = 0,2%. Сначала проверяем ссылку, CTA и измерение переходов. Эти счётчики не объясняют причину и не измеряют реакцию на геймплей."
+    },
+    {
+      "topic": "Interpreting Tests",
+      "prompt": "A team changes thumbnail, posting time and target community. The new post attracts more qualified page visits. Which claim is most defensible?",
+      "options": [
+        "The new thumbnail caused the increase because it was shown first.",
+        "The new community by itself caused the improvement.",
+        "Without random assignment the result has no planning value at all.",
+        "The new package did better in the measured window, and the contribution of each change needs follow-up.",
+        "The destination proves the source of the improvement because it stayed fixed."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Улучшение относится ко всей комбинации изменений в наблюдаемом окне. Следующий тест может изолировать thumbnail, если оставить другие условия сопоставимыми."
+    },
+    {
+      "topic": "Partner Fit",
+      "prompt": "A near-complete game needs audio accessibility review. One specialist has relevant accessibility work; an available fund supports only early concept research. What is the best next step?",
+      "options": [
+        "Ask the fund to approve the work before checking eligibility.",
+        "Ask both for the same general publishing contract.",
+        "Discuss scope, capability and cost with the specialist.",
+        "Wait until release before defining the accessibility need.",
+        "Assume that any external partner can provide the same service."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Работа определена и стадия поздняя. У специалиста есть подходящий опыт, а eligibility фонда не совпадает со стадией проекта. В запросе к специалисту укажи задачу, сроки и ожидаемый результат."
+    },
+    {
+      "topic": "Validation Evidence",
+      "prompt": "Eight readers see a draft page. Six can name the core action, but four expect a multiplayer mode the team does not plan. What follows most directly?",
+      "options": [
+        "Clarify supported modes and retest expectations with new readers.",
+        "Treat six correct answers as a 75% sales conversion estimate.",
+        "Add multiplayer before interviewing anyone else.",
+        "Use the six answers as proof of good gameplay controls.",
+        "Report the page as fully validated because most readers name the action."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Comprehension основного действия и точность ожиданий — разные признаки. Укажи режимы и проверь с новыми участниками, ушло ли ложное ожидание multiplayer."
+    },
+    {
+      "topic": "Pitch Materials",
+      "prompt": "Select the INCORRECT statement about a public showcase and an emailed publisher deck.",
+      "options": [
+        "A public showcase can prioritize player activity and one suitable next action.",
+        "An emailed deck can provide context the live speaker would otherwise supply.",
+        "A publisher deck can state current scope and a focused support request.",
+        "Production details can be linked for later review.",
+        "A live deck is ready to email whenever it looks good on the projector."
+      ],
+      "correct": [
+        4
+      ],
+      "explanation": "Вопрос просит INCORRECT. Внешний вид слайдов не гарантирует самостоятельную понятность. В reading deck нужны контекст, рабочие ссылки и ясный ask."
+    },
+    {
+      "topic": "First Contact",
+      "prompt": "A concept team wants a review of its route-choice idea. What closing request fits its stage?",
+      "options": [
+        "Approve our release and allocate a marketing budget.",
+        "Could we schedule 15 minutes of concept feedback on the route choice? Here is the labelled storyboard.",
+        "Offer a porting estimate based on our written concept alone.",
+        "Please use festival attendance to estimate our launch sales.",
+        "Please agree to publish the game before reviewing the concept."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Focused concept review соответствует материалу и стадии. Запрос на один следующий шаг и доступный storyboard дают получателю понятный объём работы."
+    },
+    {
+      "topic": "Monthly Monetization",
+      "prompt": "The game has 6,000 monthly active users, 300 unique payers and $9,000 monthly revenue. Which statements are correct?",
+      "options": [
+        "ARPU is $1.50.",
+        "Payer conversion is 2.5%.",
+        "ARPPU is $30.",
+        "ARPU is $30.",
+        "ARPPU is $1.50.",
+        "Payer conversion is 5%."
+      ],
+      "correct": [
+        0,
+        2,
+        5
+      ],
+      "explanation": "ARPU = $9 000 ÷ 6 000 = $1.50. ARPPU = $9 000 ÷ 300 = $30. Payer Conversion = 300 ÷ 6 000 = 5%."
+    },
+    {
+      "topic": "DLC Metrics",
+      "prompt": "Of 2,500 eligible base-game owners, 500 buy the expansion. DLC revenue is $7,500 and daily active users are 1,000. Select all correct statements.",
+      "options": [
+        "The attach rate is 50%.",
+        "Add-on revenue per eligible owner is $15.",
+        "The attach rate is 25%.",
+        "Add-on revenue per eligible owner is $3.",
+        "The DLC attach rate is 20%.",
+        "DLC revenue establishes base-game ASP."
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "Attach Rate = 500 ÷ 2 500 = 20%. Add-on Revenue per Eligible Owner = $7 500 ÷ 2 500 = $3. DAU и число покупателей DLC не являются знаменателем этих двух метрик."
+    },
+    {
+      "topic": "Observed LTV",
+      "prompt": "A paid cohort of 600 users earns $1,800 by D30 on $1,200 acquisition spend. Select the INCORRECT interpretation(s).",
+      "options": [
+        "Observed D30 cohort LTV is $3 per acquired user.",
+        "Observed D30 cohort LTV is $5 after adding acquisition spend.",
+        "D30 ROAS guarantees the final lifetime profitability of the cohort.",
+        "D30 ROAS is 150%.",
+        "Users who have not paid remain in the LTV denominator.",
+        "Full profitability may involve costs outside acquisition spend."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Вопрос просит INCORRECT. Observed LTV = $1 800 ÷ 600 = $3. ROAS = $1 800 ÷ $1 200 = 150%. UA Spend не прибавляется к доходу, а D30 ROAS не гарантирует итоговую прибыль."
+    },
+    {
+      "topic": "Subscription Model",
+      "prompt": "A compact offline game is considering subscription access. Which checks are relevant?",
+      "options": [
+        "Specify what value renews each billing period.",
+        "Treat an initial price survey as evidence of recurring use.",
+        "Assume that having no ads creates recurring player value.",
+        "Promise frequent updates before estimating their workload.",
+        "Check calendar and team capacity for recurring content and support.",
+        "Exclude support costs because the game is offline."
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "Subscription требует понятной повторяющейся ценности и ресурсов для поддержки заявленного ритма. Отсутствие рекламы и офлайн-формат сами по себе не ответят, почему игрок продлит доступ."
+    },
+    {
+      "topic": "Store Page Revision",
+      "prompt": "Visitors expect racing, but the build is a route-planning puzzle. Which revisions address the mismatch?",
+      "options": [
+        "Increase the number of broad tags to capture more traffic.",
+        "Rewrite the one-liner around planning and trade-offs.",
+        "Show a representative clip of map decisions and their consequences.",
+        "Correct tags and status to match the available puzzle build.",
+        "Move current status below unrelated lore.",
+        "Redesign the background before checking the expectation."
+      ],
+      "correct": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Нужны признаки реальной механики в Copy, gameplay proof и Metadata. Узкие релевантные tags помогут привлечь людей, которым подходит головоломка."
+    },
+    {
+      "topic": "Audience & Community",
+      "prompt": "Which observations are evidence that a route-planning audience is forming a community?",
+      "options": [
+        "A one-time trailer view spike comes from an unrelated group.",
+        "Players give one another route tips and reply to follow-up questions.",
+        "A paid campaign reaches twice as many accounts.",
+        "An image receives many impressions in one day.",
+        "The team posts weekly while receiving no recurring participation.",
+        "Returning participants test the next build and discuss what changed."
+      ],
+      "correct": [
+        1,
+        5
+      ],
+      "explanation": "Повторяющиеся взаимодействия и добровольный возврат к следующему билду показывают community. Охват и частота постов показывают другие этапы пути игрока."
+    },
+    {
+      "topic": "Channel Efficiency",
+      "prompt": "Same window: A gets 2,400 views, 96 clicks and 12 sign-ups in 6 team-hours. B gets 1,000 views, 60 clicks and 15 sign-ups in 5 team-hours. Which claims are justified?",
+      "options": [
+        "B generates 3 sign-ups per team-hour versus A's 2.",
+        "A has the higher click/view rate because it has more total clicks.",
+        "B's sign-up/click rate is 25% versus A's 12.5%.",
+        "The results prove B is permanently superior.",
+        "A's sign-up/click rate is 50%.",
+        "B's click/view rate is 6% versus A's 4%."
+      ],
+      "correct": [
+        0,
+        2,
+        5
+      ],
+      "explanation": "Sign-ups/hour: A 12 ÷ 6 = 2, B 15 ÷ 5 = 3. Sign-up/click: A 12 ÷ 96 = 12,5%, B 15 ÷ 60 = 25%. Click/view: 4% у A и 6% у B. Это сравнение одного окна."
+    },
+    {
+      "topic": "Exhibition Follow-up",
+      "prompt": "After a meeting, a partner requests the one-pager by Friday. Which actions make a useful follow-up?",
+      "options": [
+        "Send all raw assets even if they were not requested.",
+        "Reference the meeting and send the promised one-pager.",
+        "Record a polite compliment as confirmed funding.",
+        "Record who will send the material and the agreed date.",
+        "Replace the material with a generic promotional message.",
+        "Treat every business card as an active negotiation."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Полезный follow-up продолжает конкретный разговор. В записях фиксируем материал, ответственного и дату, а в сообщении отправляем то, что обещали."
+    },
+    {
+      "topic": "Validation Design",
+      "prompt": "Which actions support a fair comparison of comprehension across two versions of a page?",
+      "options": [
+        "Define success before testing either version.",
+        "Explain the intended answer before readers see the page.",
+        "Use neutral wording and comparable conditions.",
+        "Treat unavailable metrics as measured zero.",
+        "Record which version was shown and whether participants needed a hint.",
+        "Move the criterion after observing which responses were common."
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Критерий задаётся заранее. Нейтральное задание и сопоставимые условия дают смысл сравнению, а запись версии и подсказок позволяет отличить unaided comprehension от подсказанного ответа."
+    },
+    {
+      "topic": "Production Readiness",
+      "prompt": "A publisher challenges the feasibility of a roadmap. Which additions address that concern?",
+      "options": [
+        "Add more concept art while keeping the delivery assumptions implicit.",
+        "Remove risk information from the deck.",
+        "Tie each milestone to a deliverable, completion check and dependency.",
+        "Replace missing staff with aspirational job titles.",
+        "Use a competitor's release date as the project's internal schedule.",
+        "Map available team roles and capability gaps to planned work."
+      ],
+      "correct": [
+        2,
+        5
+      ],
+      "explanation": "Production readiness подтверждают содержание и проверяемость milestone, зависимости и реальная способность команды выполнить работу. Визуальная полировка не заменяет этого плана."
+    },
+    {
+      "topic": "Engagement Calculations",
+      "prompt": "DAU is 2,400, sessions are 6,000 and total playtime is 108,000 minutes. The same 2,400 people also play on each of the next two days. Calculate daily playtime, average session length and sessions/DAU. Explain why adding those three DAU counts does not give MAU.",
+      "explanation": "Различай единицы: минуты на игрока, минуты на сессию и сессии на игрока. MAU считает уникальных людей за месяц.",
+      "model": "Daily Playtime = 108 000 ÷ 2 400 = 45 мин на игрока. Average Session Length = 108 000 ÷ 6 000 = 18 мин. Sessions/DAU = 6 000 ÷ 2 400 = 2,5. Сумма трёх DAU равна 7 200 пользовательским дням, при этом указанная группа содержит 2 400 уникальных людей. Для MAU нужна дедупликация за весь месяц.",
+      "rubric": [
+        "Daily Playtime = 45 мин.",
+        "Average Session Length = 18 мин.",
+        "Sessions/DAU = 2,5.",
+        "Объяснено повторное включение одних людей."
+      ]
+    },
+    {
+      "topic": "Store Funnel",
+      "prompt": "A seven-day funnel records 90,000 impressions, 2,700 page visits and 324 new wishlists. Readers mistake a negotiation puzzle for a combat game. Calculate visit rate and wishlist rate; propose one page revision and an evaluation check.",
+      "explanation": "Сначала считаем каждый шаг от предыдущего. Наблюдение о путанице даёт гипотезу для проверки новой страницы.",
+      "model": "Visit Rate = 2 700 ÷ 90 000 = 3%. Visit → Wishlist Rate = 324 ÷ 2 700 = 12%. Первым кадром ролика покажу выбор реплики и её последствия. Новым читателям покажу страницу и попрошу самостоятельно описать основное действие. Сравню ответы при одинаковом задании и окне. Изменение конверсии можно записать как дополнительный сигнал.",
+      "rubric": [
+        "Рассчитан Visit Rate 3%.",
+        "Рассчитан Visit → Wishlist 12%.",
+        "Правка показывает переговоры.",
+        "Назван тест понимания без причинного вывода по счётчикам."
+      ]
+    },
+    {
+      "topic": "Publisher Ask",
+      "prompt": "A team has a playable prototype and asks for $6,000 to reach its next milestone. Describe a reviewable closing request with a specific deliverable, timeframe, use of funds and one immediate action.",
+      "explanation": "Publisher может рассмотреть запрос, если понятно, что получится к этапу и как расход связан с работой.",
+      "model": "Просим $6 000 на шесть недель, чтобы собрать representative vertical slice одного квартала. Средства пойдут на UX, звук и QA. Критерий приёмки — новые пары проходят одну смену и самостоятельно меняют маршрут при сбое. Просим назначить 20-минутный review билда и сметы.",
+      "rubric": [
+        "Сумма и срок указаны.",
+        "Есть конкретный deliverable.",
+        "Понятны расходы и критерий завершения.",
+        "Предложено одно следующее действие."
+      ]
+    },
+    {
+      "topic": "Concept Validation",
+      "prompt": "Four of seven readers can describe a prototype's core action; three think it is competitive. It is co-operative. Propose one next test that separates understanding of the action from understanding of the social format.",
+      "explanation": "Задай нейтральный вопрос для каждого свойства. Запиши не только количество успехов, но и содержание ошибок.",
+      "model": "Покажу обновлённую карточку новым читателям. Спрошу по отдельности: «Что игрок делает?» и «Что делают остальные игроки?» Успех заранее определю как правильное описание перевозки и общего задания без подсказки. Запишу версию карточки, ответы, число попыток и помощь. Если перевозка понятна, но люди ждут соревнования, изменю первые кадры на совместное решение.",
+      "rubric": [
+        "Две гипотезы проверены раздельно.",
+        "Задание нейтрально и тестируется на новых читателях.",
+        "Критерий задан заранее.",
+        "Результат меняет конкретный элемент страницы."
+      ]
+    },
+    {
+      "topic": "Channel Decision",
+      "prompt": "Channel A gives 8 sign-ups in 4 team-hours. B gives 15 in 5 team-hours with different posting hours. Compare efficiency, state one limitation and design a follow-up check.",
+      "explanation": "Одинаковая единица сравнения нужна для планирования. Разные часы публикации ограничивают причинную интерпретацию.",
+      "model": "A = 8 ÷ 4 = 2 sign-ups/hour. B = 15 ÷ 5 = 3 sign-ups/hour. В этом наблюдении B эффективнее по затратам времени, но отличалось время показа и могли отличаться сами аудитории. Повторю публикации в сопоставимых окнах с одинаковым роликом, CTA и раздельными tracking links.",
+      "rubric": [
+        "Обе эффективности рассчитаны.",
+        "Вывод относится к текущему наблюдению.",
+        "Названо ограничение.",
+        "Предложена сопоставимая повторная проверка."
+      ]
+    }
+  ],
+  [
+    {
+      "topic": "Playtime & Sessions",
+      "prompt": "One day has 2,100 active players, 5,250 sessions and 94,500 minutes played. Which pair is correct: daily playtime per active user; average session length?",
+      "options": [
+        "18 min; 45 min",
+        "45 min; 18 min",
+        "45 min; 2.5 min",
+        "36 min; 15 min",
+        "18 min; 2.5 min"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Daily Playtime = 94 500 ÷ 2 100 = 45 мин. Average Session Length = 94 500 ÷ 5 250 = 18 мин."
+    },
+    {
+      "topic": "Retention",
+      "prompt": "A Day-0 cohort contains 960 users. On Day 7, 144 members return and total DAU is 720. What is cohort D7 retention?",
+      "options": [
+        "20%",
+        "24%",
+        "75%",
+        "12.5%",
+        "15%"
+      ],
+      "correct": [
+        4
+      ],
+      "explanation": "D7 Retention = 144 ÷ 960 = 15%. 720 относится ко всем активным в Day 7, а формула отслеживает только исходную группу."
+    },
+    {
+      "topic": "Payer Conversion",
+      "prompt": "In a defined month, a game records 7,200 active users, 288 unique payers and $5,760 revenue. Which combination is correct: payer conversion; ARPU; ARPPU?",
+      "options": [
+        "4%; $20; $0.80",
+        "5%; $0.80; $20",
+        "4%; $0.80; $20",
+        "5%; $20; $0.80",
+        "4.8%; $0.80; $20"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Payer Conversion = 288 ÷ 7 200 = 4%. ARPU = $5 760 ÷ 7 200 = $0.80. ARPPU = $5 760 ÷ 288 = $20."
+    },
+    {
+      "topic": "Paid Acquisition",
+      "prompt": "A campaign spends $4,500, produces 1,500 attributed installs and earns $3,150 attributed revenue by D30. Which interpretation is justified?",
+      "options": [
+        "CPI is $3 and D30 revenue covers 70% of acquisition spend.",
+        "CPI is $2.10 and D30 revenue covers 70% of acquisition spend.",
+        "CPI is $3 and D30 revenue covers 142.86% of acquisition spend.",
+        "CPI is $3 and the campaign is therefore unprofitable over a lifetime.",
+        "CPI is $2.10 and D30 ROAS fixes eventual LTV."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CPI = $4 500 ÷ 1 500 = $3. D30 ROAS = $3 150 ÷ $4 500 = 70%. Промежуточная выручка не устанавливает итоговый LTV."
+    },
+    {
+      "topic": "Advertising Yield",
+      "prompt": "An ad placement earns $432 from 108,000 impressions. What eCPM should be reported?",
+      "options": [
+        "$0.004",
+        "$0.40",
+        "$2.50",
+        "$4",
+        "$40"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "eCPM = $432 ÷ 108 000 × 1 000 = $4 за 1 000 показов."
+    },
+    {
+      "topic": "Subscriber Churn",
+      "prompt": "There are 1,350 subscribers at the beginning of a month. Eighty-one cancel and 180 new subscribers join. What is monthly subscriber churn?",
+      "options": [
+        "5.59%",
+        "13.33%",
+        "6%",
+        "4.5%",
+        "10%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Subscriber Churn = 81 ÷ 1 350 = 6%. Делим на количество подписчиков до изменений месячной базы."
+    },
+    {
+      "topic": "Premium Sales",
+      "prompt": "A store reports 1,800 paid copies, $27,000 gross sales and 144 refunded copies. What are ASP and unit refund rate?",
+      "options": [
+        "$16.30 and 8.7%",
+        "$15 and 8%",
+        "$16.30 and 8%",
+        "$15 and 8.7%",
+        "$13.80 and 8%"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ASP = $27 000 ÷ 1 800 = $15. Refund Rate = 144 ÷ 1 800 = 8%. Исключение возвращённых копий из знаменателя даёт неверные 8,7%."
+    },
+    {
+      "topic": "Business Model",
+      "prompt": "A team self-funds a complete paid game, then plans optional paid chapters. It distributes through Steam. Which classification fits?",
+      "options": [
+        "Steam is funding and the optional chapters are pricing only.",
+        "Paid chapters turn the game into subscription access.",
+        "Self-funding is monetization and Steam is pricing.",
+        "Paid chapters are distribution while the base game only funds development.",
+        "Savings are funding, the paid base and optional chapters are paymium monetization, and Steam is distribution."
+      ],
+      "correct": [
+        4
+      ],
+      "explanation": "Собственные средства финансируют разработку. Premium плюс платный дополнительный контент — Paymium. Steam определяет канал получения игры."
+    },
+    {
+      "topic": "Store Page & Indexing",
+      "prompt": "Select the INCORRECT statement about a concept-stage public project page on itch.io.",
+      "options": [
+        "A public page with a cover is automatically indexed even without playable, downloadable or purchasable content.",
+        "A draft page can communicate a premise before a build exists.",
+        "Labelled concept images can communicate artistic intent.",
+        "A readable theme should preserve access to the main action.",
+        "A one-liner should describe core activity and a meaningful constraint."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Вопрос просит INCORRECT. Для discovery indexing нужны обложка и доступный контент. Page status и labelled mockups помогают посетителю понять текущую стадию."
+    },
+    {
+      "topic": "Promotion Funnel",
+      "prompt": "A clip records 14,000 views, 35 page visits and zero sign-ups. Which conclusion is best supported?",
+      "options": [
+        "The whole audience rejected the core loop.",
+        "Everyone who visited completed the sign-up form.",
+        "The sign-up form is the proven cause of weak acquisition.",
+        "Investigate the discovery-to-page step and verify tracking before diagnosing the cause.",
+        "The large view count proves the page copy is clear."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "35 переходов на 14 000 просмотров — 0,25%. Проверяем CTA, ссылку, соответствие аудитории и запись переходов. Из этих данных нельзя изолировать причину."
+    },
+    {
+      "topic": "Interpreting Test Results",
+      "prompt": "Post B records more demo clicks than post A. B uses a different opening, and both the day and audience exposure also differ. What should the team report?",
+      "options": [
+        "The opening caused the entire increase.",
+        "B performed better in the observed window; the opening is a hypothesis for a comparable retest.",
+        "The result is meaningless in all future planning.",
+        "B proves its audience likes the game more by every measure.",
+        "The destination was shared, so the opening is the only possible explanation."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Можно зафиксировать наблюдаемое улучшение. Вклад opening проверяется отдельно, потому что различались ещё время и охват аудитории."
+    },
+    {
+      "topic": "Partner Fit",
+      "prompt": "A paper prototype needs feedback on a route choice. Contact A accepts genre concepts; B requires playable PC builds for porting. What next step fits?",
+      "options": [
+        "Send the paper prototype to B and call it a working build.",
+        "Ask A for a release contract before concept review.",
+        "Ask A to review one route choice and share a clearly labelled storyboard.",
+        "Ask B to validate the market because it offers technical services.",
+        "Send identical funding requests to both contacts."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "У контакта A подходит жанр и stage. Сфокусированный вопрос и обозначенный storyboard позволяют получить concept feedback без обещания готового build."
+    },
+    {
+      "topic": "Concept Evidence",
+      "prompt": "Five of eight readers describe the delivery loop without help, while three expect a racing game. Which response follows most directly?",
+      "options": [
+        "Revise the hook and test unaided comprehension with new readers.",
+        "Use the five responses as evidence that 62.5% of visitors will buy.",
+        "Replace delivery with racing because some readers expected that genre.",
+        "Treat the result as proof of good controls and fund a full rollout.",
+        "Keep the page and assume people will understand after release."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Тест показывает, как люди читают концепцию. Исправляем формулировку и проверяем на новой группе, чтобы повторный ответ не зависел от памяти о предыдущей версии."
+    },
+    {
+      "topic": "Pitch Recipients",
+      "prompt": "Select the INCORRECT statement about a grant, a publisher pitch and a public showcase.",
+      "options": [
+        "A grant application should address programme fit and eligible costs.",
+        "A showcase can foreground player activity and one action.",
+        "A publisher pitch can tie support to a production milestone.",
+        "A pitch to venture investors can discuss growth assumptions.",
+        "A strong venture growth forecast can replace eligibility and required outcomes in a grant application."
+      ],
+      "correct": [
+        4
+      ],
+      "explanation": "Вопрос просит INCORRECT. Grant оценивается по eligibility, terms и требуемому результату программы. Рост компании может быть темой venture pitch, но не заменяет правила фонда."
+    },
+    {
+      "topic": "Funding Request",
+      "prompt": "A team seeks $7,500 to complete a playable prototype milestone. Which closing statement is most reviewable?",
+      "options": [
+        "Our projected sales are strong and we will accept any support.",
+        "Here is our full feature list, and we hope to grow the team.",
+        "We request $7,500 for a two-month playable route-choice prototype and would like a meeting to review the deliverable and budget.",
+        "Please follow the studio for funding details later.",
+        "We would like a standard deal before describing the prototype."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Reviewable ask связывает funding gap, срок и понятный deliverable. Запрос встречи показывает следующий шаг для обеих сторон."
+    },
+    {
+      "topic": "Monthly Monetization",
+      "prompt": "A month has 5,500 active users, 275 unique payers and $11,000 revenue. Select all correct statements.",
+      "options": [
+        "ARPU is $40.",
+        "ARPU is $2.",
+        "ARPPU is $2.",
+        "Payer conversion is 5%.",
+        "ARPPU is $40.",
+        "Payer conversion is 4%."
+      ],
+      "correct": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "ARPU = $11 000 ÷ 5 500 = $2, ARPPU = $11 000 ÷ 275 = $40, Payer Conversion = 275 ÷ 5 500 = 5%."
+    },
+    {
+      "topic": "DLC Metrics",
+      "prompt": "A DLC can be bought by 4,000 eligible base owners. 600 buy it, generating $9,600. The game reports 1,200 DAU. Which statements are correct?",
+      "options": [
+        "DLC attach rate is 15%.",
+        "DLC attach rate is 50%.",
+        "DLC attach rate is 24%.",
+        "Add-on revenue per eligible owner is $16.",
+        "DLC revenue measures premium base-game ASP.",
+        "Add-on revenue per eligible owner is $2.40."
+      ],
+      "correct": [
+        0,
+        5
+      ],
+      "explanation": "Attach Rate = 600 ÷ 4 000 = 15%. Add-on Revenue per Eligible Owner = $9 600 ÷ 4 000 = $2.40. Деление на число покупателей показало бы среднюю выручку с покупателя DLC."
+    },
+    {
+      "topic": "Observed LTV",
+      "prompt": "An acquired cohort has 400 users and $1,600 cumulative attributed revenue by D30. Acquisition spend is $1,000. Select the INCORRECT interpretation(s).",
+      "options": [
+        "Observed D30 LTV is $4.",
+        "D30 ROAS is 160%.",
+        "The eventual cohort value can differ from the observed D30 value.",
+        "Observed D30 cohort LTV is $6.50 after including acquisition spend.",
+        "Non-payers are included in the cohort denominator.",
+        "Overall profitability depends on more than UA spend."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Вопрос просит INCORRECT. Observed LTV = $1 600 ÷ 400 = $4; ROAS = $1 600 ÷ $1 000 = 160%. Расходы на привлечение не прибавляются к выручке."
+    },
+    {
+      "topic": "Free-to-Play",
+      "prompt": "A small team proposes F2P with recurring challenges. Which checks follow from that model?",
+      "options": [
+        "Evaluate whether the team can sustain content and economy operations.",
+        "Treat premium competitor units as a direct F2P player forecast.",
+        "Assume free entry guarantees a large reachable audience.",
+        "Replace retention evidence with high ARPPU from a few users.",
+        "Check whether retention and acquisition economics support recurring operation.",
+        "Delay analytics until after the game becomes profitable."
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "F2P с recurring content требует возможности поддерживать cadence и экономику, а также изучать retention и стоимость привлечения. Отдельная метрика о платящих не покрывает эти проверки."
+    },
+    {
+      "topic": "Store Page Revision",
+      "prompt": "Visitors cannot tell what they do in a route puzzle. Which page revisions address that issue?",
+      "options": [
+        "Lead with long world history above every video.",
+        "Add unrelated tags to increase traffic.",
+        "Review the current status and tags for accuracy.",
+        "Change the typeface before checking comprehension.",
+        "Show clearly labelled proof of the actual route interaction.",
+        "Rewrite the one-liner around the core action and distinctive trade-off."
+      ],
+      "correct": [
+        2,
+        4,
+        5
+      ],
+      "explanation": "Тэги и status задают ожидания, one-liner называет действие, а представительский материал показывает его. Эти изменения нацелены на comprehension."
+    },
+    {
+      "topic": "Audience & Community",
+      "prompt": "Which single observation is the strongest evidence of repeated community interaction?",
+      "options": [
+        "A trailer reaches many viewers outside the intended genre.",
+        "An advertising campaign doubles impressions for one day.",
+        "Players compare route strategies, answer one another and return to discuss later builds.",
+        "The team publishes weekly with comments disabled.",
+        "A listing gains many visits without later participation.",
+        "A short clip receives many views from new accounts."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Community проявляется через повторяющееся общение участников и возврат к игре. Разовый охват относится к discovery."
+    },
+    {
+      "topic": "Channel Efficiency",
+      "prompt": "In the same measured window, A has 4,000 views, 100 clicks and 10 sign-ups in 5 team-hours. B has 1,200 views, 60 clicks and 15 sign-ups in 5 hours. Which claims are justified?",
+      "options": [
+        "B has 3 recorded sign-ups per team-hour versus 2 for A.",
+        "B has a 25% sign-up/click rate versus A's 10%.",
+        "A is more efficient because it got more impressions.",
+        "B has a 5% click/view rate versus A's 2.5%.",
+        "Every future post on B will bring more sign-ups.",
+        "A has the higher sign-up/click rate because it produced 100 clicks."
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Team-hour: 3 у B против 2 у A. Sign-up/click: 15 ÷ 60 = 25% у B против 10 ÷ 100 = 10%. Click/view: 60 ÷ 1 200 = 5% у B против 100 ÷ 4 000 = 2,5%."
+    },
+    {
+      "topic": "Exhibition Planning",
+      "prompt": "A concept-stage team wants to attend an exhibition without a build. Which actions fit the goal of collecting early feedback?",
+      "options": [
+        "Register for a playable-demo slot and describe sketches as a build.",
+        "Prepare a one-pager and a focused concept question.",
+        "Use attendance as expected active-user count.",
+        "Wait until after the event to identify relevant contacts.",
+        "Verify that the event accepts this stage and arrange appropriate meetings.",
+        "Treat encouraging comments as approved funding."
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "Exhibition должен подходить стадии и цели. Для concept feedback достаточно one-pager, конкретного вопроса и подходящего места для разговора, если формат это допускает."
+    },
+    {
+      "topic": "Validation Evidence",
+      "prompt": "Which choices preserve the meaning of comprehension test evidence?",
+      "options": [
+        "Mark unavailable tracking as N/A.",
+        "Count any eventual task completion as unaided even after hints.",
+        "Define a success criterion before observing the results.",
+        "Infer market demand from testing only with teammates.",
+        "Copy traffic numbers into a comprehension score without testing readers.",
+        "Record assistance separately from unaided completions."
+      ],
+      "correct": [
+        0,
+        2,
+        5
+      ],
+      "explanation": "N/A показывает отсутствие данных. Заранее заданный критерий и отдельная запись помощи позволяют честно интерпретировать unaided comprehension."
+    },
+    {
+      "topic": "Publisher Pitch",
+      "prompt": "A publisher asks for evidence of production readiness. Which pitch changes address that request?",
+      "options": [
+        "Show what exists today separately from planned features and risks.",
+        "Move the main action out of the pitch and show only backstory.",
+        "Use competitor sales as a forecast without a model.",
+        "Tie requested support to a defined deliverable and cost assumptions.",
+        "Explain milestone completion checks and production dependencies.",
+        "Describe planned hires as current staff."
+      ],
+      "correct": [
+        0,
+        3,
+        4
+      ],
+      "explanation": "Нужно показать current state, проверяемые milestones, зависимости и то, как request закрывает конкретную работу. Ожидаемых сотрудников лучше указать как capability gap с планом закрытия."
+    },
+    {
+      "topic": "Engagement Calculations",
+      "prompt": "One day has 1,600 active users, 4,000 sessions and 72,000 minutes of playtime. The same players are active on each of three consecutive days. Calculate daily playtime per active user, average session length and sessions/DAU. Explain why adding DAU values cannot calculate MAU.",
+      "explanation": "Выбирай знаменатель по единице ответа. Сумма уникальных внутри дня не устраняет повторы между днями.",
+      "model": "Daily Playtime = 72 000 ÷ 1 600 = 45 мин. Average Session Length = 72 000 ÷ 4 000 = 18 мин. Sessions/DAU = 4 000 ÷ 1 600 = 2,5. 4 800 — сумма трёх дневных счётчиков, но во всех трёх фигурируют те же 1 600 человек. MAU считает уникальных за весь месяц.",
+      "rubric": [
+        "Получено 45 мин на игрока.",
+        "Получено 18 мин на сессию.",
+        "Получено 2,5 сессии на игрока.",
+        "Объяснено дублирование между днями."
+      ]
+    },
+    {
+      "topic": "Store Funnel",
+      "prompt": "A seven-day funnel records 150,000 impressions, 4,500 visits and 540 wishlists. Several readers cannot name the main action. Calculate visit rate and wishlist rate, propose one change and one way to evaluate it without inferring causation from the counters alone.",
+      "explanation": "Различай переход в карточку и действие внутри карточки. Причину путаницы проверяет отдельный тест понимания.",
+      "model": "Visit Rate = 4 500 ÷ 150 000 = 3%. Visit → Wishlist = 540 ÷ 4 500 = 12%. Перепишу one-liner, назвав основное действие и его ограничение, и покажу выбор в первом скриншоте. Новые читатели посмотрят одну версию страницы, затем без подсказки опишут действие. Сравню долю по заранее заданному критерию при сопоставимом наборе людей.",
+      "rubric": [
+        "Visit Rate = 3%.",
+        "Visit → Wishlist = 12%.",
+        "Правка раскрывает core action.",
+        "Спроектирована проверка понимания с сопоставимыми условиями."
+      ]
+    },
+    {
+      "topic": "Production Readiness",
+      "prompt": "A team has a one-district prototype and wants $8,000 for a vertical slice. Write a milestone statement and one publisher request that a recipient can evaluate.",
+      "explanation": "Milestone связывает время, результат и проверку завершения. Ask помогает получателю решить, какое действие сделать сейчас.",
+      "model": "За восемь недель подготовим один район с репрезентативным артом, звуком и UI. За $8 000 закроем создание окружения, сборку контрольной смены и QA. Готовность проверим по целевому качеству и замерам времени производства следующего района. Просим 20-минутную встречу, чтобы показать прототип и обсудить финансирование этого этапа.",
+      "rubric": [
+        "Указаны сумма и срок.",
+        "Есть репрезентативный deliverable.",
+        "Есть проверка качества и производства.",
+        "В запросе одно конкретное действие."
+      ]
+    },
+    {
+      "topic": "Validation & Scope",
+      "prompt": "A prototype completes 14 of 20 route tasks. Eight of those completions needed hints. The test aimed to check whether players understand the interaction unaided. Report the relevant result, propose one revision and plan a retest.",
+      "explanation": "Из 14 завершений вычти 8 подсказанных. Отчёт должен сохранять условия измерения и критерий.",
+      "model": "Unaided completions = 14 − 8 = 6 из 20 попыток, или 30%. Всего завершено 14 из 20, в том числе 8 с помощью. Уточню интерфейс передачи заказа в точке, где чаще просили подсказку. Покажу исправленный билд новым участникам, дам то же задание и снова отдельно запишу подсказанные и самостоятельные завершения.",
+      "rubric": [
+        "Правильно вычислены 6 из 20 и 30%.",
+        "Отдельно указана помощь.",
+        "Правка связана с наблюдаемой точкой проблемы.",
+        "Повторный тест сохраняет задание и критерий."
+      ]
+    },
+    {
+      "topic": "Promotion Experiment",
+      "prompt": "An A/B campaign reports 80 clicks for one clip and 90 for another, but fails to record impressions for either. State what can be reported, what is unknown and how to run a useful follow-up.",
+      "explanation": "Raw counts измеряют события. Для click/view rate нужны измеренные показы в одинаковом окне.",
+      "model": "Версия B получила 90 записанных переходов против 80 у A. Без impressions нельзя посчитать click/view rate или сравнить эффективность при разном охвате. В следующем тесте изменю только opening, сохраню CTA и destination, задам одинаковое окно, измерю показы и переходы отдельно для версий и сравню доли.",
+      "rubric": [
+        "Наблюдаемые 80 и 90 названы.",
+        "Указано, что знаменатель неизвестен.",
+        "Не заявлена причинность.",
+        "Follow-up измеряет показы и переходы при сопоставимых условиях."
       ]
     }
   ]
